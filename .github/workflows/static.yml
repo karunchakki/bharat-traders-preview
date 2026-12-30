@@ -11,7 +11,7 @@ on:
         default: ""
   # Rehearsal window (30-31 Dec) and launch day (1 Jan). Times are UTC.
   schedule:
-    - cron: "*/10 * 30,31 12 *"
+    - cron: "*/5 * 30,31 12 *"
     - cron: "*/5 12-14 1 1 *"
 
 concurrency:

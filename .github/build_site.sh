@@ -25,9 +25,9 @@ if [ -n "$FORCE_LIVE" ]; then
   echo "LIVE: publishing the main website"
   copy_main
 elif [ "$now" -lt "$at" ]; then
-  echo "BEFORE LAUNCH: publishing the countdown"
+  echo "BEFORE LAUNCH: publishing the countdown"; cp index.html _site/main.html; cp -r img/. _site/img/; cp img/logo.webp img/logo.jpg img/og.jpg _site/img/
   render_countdown
-  cp img/logo.webp img/logo.jpg img/og.jpg _site/img/
+  
   printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
 elif [ "$now" -lt "$launch_end" ]; then
   echo "LAUNCH DAY: showing the five-second handoff for 24 hours"

@@ -9,26 +9,20 @@ on:
         description: "Type yes to publish the full website now (ignores the launch time)"
         required: false
         default: ""
-  # Rehearsal window (30-31 Dec, every 10 min) and launch day (1 Jan, every 5 min). Times are UTC.
+  # Rehearsal window (30-31 Dec) and launch day (1 Jan). Times are UTC.
   schedule:
     - cron: "*/10 * 30,31 12 *"
     - cron: "*/5 12-14 1 1 *"
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,6 +36,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
